@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GeoConvert Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.9.0/dist/proj4.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+
+<h1>GeoConvert Pro</h1>
+
+<p>
+Professional Coordinate Converter
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+Coordinate Type
+</div>
+
+<select id="mode">
+
+<option value="decimal">
+Decimal Degrees
+</option>
+
+<option value="dms">
+DMS
+</option>
+
+<option value="utm">
+UTM
+</option>
+
+</select>
+
+</div>
+
+<!-- DECIMAL -->
+
+<div class="card" id="decimalCard">
+
+<div class="card-title">
+Decimal Degrees Input
+</div>
+
+<label>Latitude</label>
+
+<div class="hint">
+Latitude = North / South Direction
+</div>
+
+<input type="number" id="lat" step="any">
+
+<label>Longitude</label>
+
+<div class="hint">
+Longitude = East / West Direction
+</div>
+
+<input type="number" id="lon" step="any">
+
+<button class="btn" onclick="convertDecimalToUTM()">
+Convert To UTM
+</button>
+
+</div>
+
+<!-- DMS -->
+
+<div class="card" id="dmsCard" style="display:none;">
+
+<div class="card-title">
+DMS Input
+</div>
+
+<label>Latitude</label>
+
+<div class="grid-4">
+
+<input type="number" id="latDeg" placeholder="Deg">
+
+<input type="number" id="latMin" placeholder="Min">
+
+<input type="number" id="latSec" placeholder="Sec">
+
+<select id="latDir">
+
+<option>N</option>
+<option>S</option>
+
+</select>
+
+</div>
+
+<label>Longitude</label>
+
+<div class="grid-4">
+
+<input type="number" id="lonDeg" placeholder="Deg">
+
+<input type="number" id="lonMin" placeholder="Min">
+
+<input type="number" id="lonSec" placeholder="Sec">
+
+<select id="lonDir">
+
+<option>E</option>
+<option>W</option>
+
+</select>
+
+</div>
+
+<button class="btn" onclick="convertDMSToUTM()">
+Convert DMS To UTM
+</button>
+
+</div>
+
+<!-- UTM -->
+
+<div class="card" id="utmCard" style="display:none;">
+
+<div class="card-title">
+UTM Input
+</div>
+
+<input type="number" id="utmEasting" placeholder="Easting">
+
+<input type="number" id="utmNorthing" placeholder="Northing">
+
+<input type="number" id="utmZone" placeholder="Zone">
+
+<select id="utmHemisphere">
+
+<option value="N">
+Northern Hemisphere
+</option>
+
+<option value="S">
+Southern Hemisphere
+</option>
+
+</select>
+
+<button class="btn" onclick="convertUTMToLatLon()">
+Convert To Lat/Lon
+</button>
+
+</div>
+
+<!-- RESULTS -->
+
+<div class="card">
+
+<div class="card-title">
+Results
+</div>
+
+<div class="result">
+
+<div class="result-title">
+UTM Zone
+</div>
+
+<div class="result-value" id="zone">
+---
+</div>
+
+</div>
+
+<div class="result">
+
+<div class="result-title">
+Easting
+</div>
+
+<div class="result-value" id="easting">
+---
+</div>
+
+</div>
+
+<div class="result">
+
+<div class="result-title">
+Northing
+</div>
+
+<div class="result-value" id="northing">
+---
+</div>
+
+</div>
+
+<div class="result">
+
+<div class="result-title">
+Latitude
+</div>
+
+<div class="result-value" id="resultLat">
+---
+</div>
+
+</div>
+
+<div class="result">
+
+<div class="result-title">
+Longitude
+</div>
+
+<div class="result-value" id="resultLon">
+---
+</div>
+
+</div>
+
+</div>
+
+<!-- DMS RESULT -->
+
+<div class="card">
+
+<div class="card-title">
+DMS Result
+</div>
+
+<label>Latitude DMS</label>
+
+<div class="grid-4">
+
+<input id="dmsLatDeg" readonly>
+
+<input id="dmsLatMin" readonly>
+
+<input id="dmsLatSec" readonly>
+
+<input id="dmsLatDir" readonly>
+
+</div>
+
+<label>Longitude DMS</label>
+
+<div class="grid-4">
+
+<input id="dmsLonDeg" readonly>
+
+<input id="dmsLonMin" readonly>
+
+<input id="dmsLonSec" readonly>
+
+<input id="dmsLonDir" readonly>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="secondary-btn" onclick="copyResults()">
+Copy Results
+</button>
+
+<button class="secondary-btn" onclick="openMap()">
+Open Map
+</button>
+
+</div>
+
+<div class="info">
+
+<strong>Coordinate Explanation:</strong>
+
+<br><br>
+
+• Latitude = North / South
+
+<br>
+
+• Longitude = East / West
+
+<br>
+
+• Northing = Distance North
+
+<br>
+
+• Easting = Distance East
+
+<br>
+
+• UTM is used in GIS and Surveying
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
